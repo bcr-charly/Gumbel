@@ -19,15 +19,20 @@ func accueil(n *kernel.Noyau) http.HandlerFunc {
 		// Hero plein écran : photo du BDS en fond, logo centré (pas de rectangle autour).
 		b.WriteString(`<div class="hero"><img class="logo-grand" src="/assets/logo.png" alt="Logo BDS ENSIIE"><div class="nom-site">BDS ENSIIE</div></div>`)
 
-		// Grille des sports [5] : grandes cases pleine largeur avec photo du sport.
+		// Grille des sports [5] : mosaique 6 colonnes (style V1) —
+		// 6 premières cases en 2x2, les 3 dernières en 2x1.
 		b.WriteString(`<section class="grille-sports" aria-label="Sports">`)
-		for _, sp := range stock.Sports() {
+		for i, sp := range stock.Sports() {
 			photo := sp.Photo
 			if photo == "" {
 				photo = "/assets/logo.png"
 			}
-			fmt.Fprintf(&b, `<a class="carte-sport" href="/sport/%s" style="background-image:url('%s')"><span class="fond"></span><span class="nom">%s</span></a>`,
-				components.Echapper(sp.Slug), components.Echapper(photo), components.Echapper(sp.Nom))
+			classe := "carte-sport"
+			if i >= 6 {
+				classe += " derniere-rangee"
+			}
+			fmt.Fprintf(&b, `<a class="%s" href="/sport/%s" style="background-image:url('%s')"><span class="fond"></span><span class="nom">%s</span></a>`,
+				classe, components.Echapper(sp.Slug), components.Echapper(photo), components.Echapper(sp.Nom))
 		}
 		b.WriteString(`</section>`)
 

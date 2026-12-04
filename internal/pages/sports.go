@@ -15,13 +15,17 @@ func sports(n *kernel.Noyau) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var b strings.Builder
 		b.WriteString(`<h1>Sports</h1><section class="grille-sports">`)
-		for _, sp := range n.Stockage().Sports() {
+		for i, sp := range n.Stockage().Sports() {
 			photo := sp.Photo
 			if photo == "" {
 				photo = "/assets/logo.png"
 			}
-			fmt.Fprintf(&b, `<a class="carte-sport" href="/sport/%s" style="background-image:url('%s')"><span class="fond"></span><span class="nom">%s</span></a>`,
-				components.Echapper(sp.Slug), components.Echapper(photo), components.Echapper(sp.Nom))
+			classe := "carte-sport"
+			if i >= 6 {
+				classe += " derniere-rangee"
+			}
+			fmt.Fprintf(&b, `<a class="%s" href="/sport/%s" style="background-image:url('%s')"><span class="fond"></span><span class="nom">%s</span></a>`,
+				classe, components.Echapper(sp.Slug), components.Echapper(photo), components.Echapper(sp.Nom))
 		}
 		b.WriteString(`</section>`)
 		Rendre(w, Page{Titre: "Sports", Actif: "sports", Contenu: components.HTML(b.String())})
