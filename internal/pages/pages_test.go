@@ -96,6 +96,21 @@ func TestInscriptionConfirmation(t *testing.T) {
 	}
 }
 
+func TestPageBdsMembres(t *testing.T) {
+	srv := nouveauServeurTest(t)
+	defer srv.Close()
+	code, corps := get(t, srv, "/bds")
+	if code != http.StatusOK {
+		t.Fatalf("/bds: code %d", code)
+	}
+	// Élément [17] de la maquette : photo du membre + fonction.
+	for _, attendu := range []string{"photo-responsable", "Président", "Charly"} {
+		if !strings.Contains(corps, attendu) {
+			t.Errorf("/bds: %q absent du corps", attendu)
+		}
+	}
+}
+
 func TestSante(t *testing.T) {
 	srv := nouveauServeurTest(t)
 	defer srv.Close()

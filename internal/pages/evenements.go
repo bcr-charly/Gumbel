@@ -23,12 +23,12 @@ func evenements(n *kernel.Noyau) http.HandlerFunc {
 		}
 
 		// Cases [16] : uniquement les événements avec inscription ouverte.
+		// La case affiche le logo de la compétition si fourni, sinon le titre.
 		ouverts := n.Stockage().EvenementsOuverts()
 		if len(ouverts) > 0 {
 			b.WriteString(`<div class="case-conteneur"><h2>Inscriptions ouvertes</h2><div class="cases-evenements">`)
 			for _, e := range ouverts {
-				fmt.Fprintf(&b, `<a class="case-evenement" href="/connexion">%s<br><small>%s — %s</small></a>`,
-					components.Echapper(e.Titre), components.Echapper(e.Date), components.Echapper(e.Lieu))
+				b.WriteString(caseEvenement(e))
 			}
 			b.WriteString(`</div></div>`)
 		}
@@ -48,4 +48,18 @@ func evenements(n *kernel.Noyau) http.HandlerFunc {
 
 		Rendre(w, Page{Titre: "Événements", Actif: "evenements", Contenu: components.HTML(b.String())})
 	}
+}
+
+// caseEvenement rend une case [16] cliquable vers /connexion (phase 1A :
+// non connecté -> /connexion), avec le logo de la compétition si fourni.
+func caseEvenement(e kernel.Evenement) string {
+	var b strings.Builder
+	b.WriteString(`<a class="case-evenement" href="/connexion">`)
+	if e.Logo != "" {
+		fmt.Fprintf(&b, `<img src="%s" alt="Logo %s" style="max-width:100%%;border-radius:8px"><br>`,
+			components.Echapper(e.Logo), components.Echapper(e.Titre))
+	}
+	fmt.Fprintf(&b, `%s<br><small>%s — %s</small></a>`,
+		components.Echapper(e.Titre), components.Echapper(e.Date), components.Echapper(e.Lieu))
+	return b.String()
 }
