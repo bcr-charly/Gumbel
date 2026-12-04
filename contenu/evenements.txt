@@ -7,6 +7,7 @@ titre: Coupe de l'X
 date: 2026-06-12
 lieu: Palaiseau
 inscription: ouverte
+logo: /assets/logo.png
 description: Tournoi sportif inter-écoles de l'X, du Supélec et de l'ENSIIE.
 
 [evenement]
@@ -14,6 +15,7 @@ titre: TOSS
 date: 2026-04-18
 lieu: ENSIIE, Évry
 inscription: ouverte
+logo: /assets/logo.png
 description: Tournoi omnisports étudiant.
 
 [evenement]

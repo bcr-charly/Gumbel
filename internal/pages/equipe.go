@@ -10,17 +10,27 @@ import (
 )
 
 // equipe rend la page des membres du BDS (/bds, en-tête "BDS").
+// Élément [17] de la maquette : photo du membre + fonction (rôle).
 func equipe(n *kernel.Noyau) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var b strings.Builder
 		b.WriteString(`<h1>BDS</h1><p>Les membres du bureau des sports de l'ENSIIE.</p><div class="liste-cartes">`)
 		for _, m := range n.Stockage().Membres() {
-			meta := m.Role
-			if m.Contact != "" {
-				meta += " — " + m.Contact
+			photo := m.Photo
+			if photo == "" {
+				photo = "/assets/logo.png"
 			}
-			b.WriteString(components.CarteSimple(
-				fmt.Sprintf("%s %s", m.Prenom, m.Nom), meta, ""))
+			var carte strings.Builder
+			fmt.Fprintf(&carte, `<article class="carte membre"><img class="photo-responsable" src="%s" alt="Photo de %s %s"><h3>%s %s</h3><div class="date">%s</div>`,
+				components.Echapper(photo),
+				components.Echapper(m.Prenom), components.Echapper(m.Nom),
+				components.Echapper(m.Prenom), components.Echapper(m.Nom),
+				components.Echapper(m.Role))
+			if m.Contact != "" {
+				fmt.Fprintf(&carte, `<p>Contact : %s</p>`, components.Echapper(m.Contact))
+			}
+			carte.WriteString(`</article>`)
+			b.WriteString(carte.String())
 		}
 		b.WriteString(`</div>`)
 		Rendre(w, Page{Titre: "BDS", Actif: "bds", Contenu: components.HTML(b.String())})

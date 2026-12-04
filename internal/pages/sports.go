@@ -101,8 +101,7 @@ func sport(n *kernel.Noyau) http.HandlerFunc {
 		if len(ouverts) > 0 {
 			var cases strings.Builder
 			for _, e := range ouverts {
-				fmt.Fprintf(&cases, `<a class="case-evenement" href="/connexion">%s<br><small>%s</small></a>`,
-					components.Echapper(e.Titre), components.Echapper(e.Date))
+				cases.WriteString(caseEvenement(e))
 			}
 			b.WriteString(fmt.Sprintf(`<div class="case-conteneur"><h2>Événements à venir</h2><div class="cases-evenements">%s</div></div>`, cases.String()))
 		}
