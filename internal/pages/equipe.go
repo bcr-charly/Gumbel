@@ -9,12 +9,12 @@ import (
 	"gumbel/internal/kernel"
 )
 
-// equipe rend la page des membres du BDS (/bds, en-tête "BDS").
-// Élément [17] de la maquette : photo du membre + fonction (rôle).
+// equipe rend la page de l'équipe BDS (/bds, design de reference section 5) :
+// grille de cartes membres, chacune avec la photo [17] et la fonction.
 func equipe(n *kernel.Noyau) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var b strings.Builder
-		b.WriteString(`<h1>BDS</h1><p>Les membres du bureau des sports de l'ENSIIE.</p><div class="liste-cartes">`)
+		b.WriteString(`<h1>Le BDS</h1><p>Les membres du bureau des sports de l'ENSIIE.</p><div class="grille-equipe">`)
 		for _, m := range n.Stockage().Membres() {
 			photo := m.Photo
 			if photo == "" {

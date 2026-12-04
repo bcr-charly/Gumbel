@@ -3,19 +3,20 @@ package pages
 import (
 	"fmt"
 	"net/http"
+	"net/url"
 	"strings"
 
 	"gumbel/internal/components"
 	"gumbel/internal/kernel"
 )
 
-// sports rend la grille des sports (/sports).
+// sports rend la grille des sports (/sports) : 9 cases carrées en 3 x 3.
 func sports(n *kernel.Noyau) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var b strings.Builder
 		b.WriteString(`<h1>Sports</h1><section class="grille-sports">`)
 		for _, sp := range n.Stockage().Sports() {
-			fmt.Fprintf(&b, `<a class="carte-sport" href="/sport/%s"><span class="icone">%s</span>%s</a>`,
+			fmt.Fprintf(&b, `<a class="carte-sport" href="/sport/%s"><span class="icone">%s</span><span>%s</span></a>`,
 				components.Echapper(sp.Slug), components.IconeSport(), components.Echapper(sp.Nom))
 		}
 		b.WriteString(`</section>`)
@@ -23,80 +24,70 @@ func sports(n *kernel.Noyau) http.HandlerFunc {
 	}
 }
 
-// sport rend une page par sport (/sport/{slug}, wireframe 5.2).
+// sport rend une page par sport (/sport/{slug}, design de reference section 4).
 func sport(n *kernel.Noyau) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		slug := r.PathValue("slug")
 		sp, ok := n.Stockage().Sport(slug)
 		if !ok {
-			http.Error(w, "sport introuvable", http.StatusNotFound)
+			pageErreur(w, http.StatusNotFound, "Sport introuvable", "Ce sport n'existe pas (encore).")
 			return
 		}
 
 		var b strings.Builder
-		fmt.Fprintf(&b, `<h1>%s</h1>`, components.Echapper(sp.Nom))
+		// Titre du sport en grand.
+		fmt.Fprintf(&b, `<div class="titre-sport">%s</div>`, components.Echapper(sp.Nom))
 		if sp.Description != "" {
 			fmt.Fprintf(&b, `<p>%s</p>`, components.Echapper(sp.Description))
 		}
 
-		// [9] photo du responsable + [10] infos du responsable
+		// [9] photo carrée du responsable + [10] infos (nom, fonction, contact, créneaux).
 		b.WriteString(`<div class="grille-2">`)
 		photo := sp.Photo
 		if photo == "" {
 			photo = "/assets/logo.png"
 		}
 		b.WriteString(components.Carte("Responsable", components.HTML(
-			fmt.Sprintf(`<img class="photo-responsable" src="%s" alt="Photo du responsable">`, components.Echapper(photo)))))
+			fmt.Sprintf(`<img class="photo-responsable" src="%s" alt="Photo du responsable de %s">`,
+				components.Echapper(photo), components.Echapper(sp.Nom)))))
 		var infos strings.Builder
 		fmt.Fprintf(&infos, `<p><strong>%s</strong></p>`, components.Echapper(sp.Responsable))
+		if sp.Fonction != "" {
+			fmt.Fprintf(&infos, `<p>Fonction : %s</p>`, components.Echapper(sp.Fonction))
+		}
 		if sp.Contact != "" {
 			fmt.Fprintf(&infos, `<p>Contact : %s</p>`, components.Echapper(sp.Contact))
 		}
 		if sp.Creneaux != "" {
 			fmt.Fprintf(&infos, `<p>Créneaux : %s</p>`, components.Echapper(sp.Creneaux))
 		}
-		b.WriteString(components.Carte("Infos du responsable", components.HTML(infos.String())))
+		b.WriteString(components.Carte("Informations du responsable", components.HTML(infos.String())))
 		b.WriteString(`</div>`)
 
-		// [11] carte + [12] adresse et horaires
+		// [11] carte Google Maps embarquée + [12] adresse et horaires.
 		b.WriteString(`<div class="grille-2">`)
+		q := url.QueryEscape(sp.Adresse)
 		b.WriteString(components.Carte("Carte", components.HTML(
-			fmt.Sprintf(`<div class="carte-carte">%s %s</div>`, components.IconePin(), components.Echapper(sp.Adresse)))))
+			fmt.Sprintf(`<div class="carte-carte"><iframe title="Carte — %s" src="https://www.google.com/maps?q=%s&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>`,
+				components.Echapper(sp.Adresse), q))))
 		var adr strings.Builder
 		if sp.Adresse != "" {
 			fmt.Fprintf(&adr, `<p>%s</p>`, components.Echapper(sp.Adresse))
 		}
 		if sp.Horaires != "" {
-			fmt.Fprintf(&adr, `<p>Horaires : %s</p>`, components.Echapper(sp.Horaires))
+			fmt.Fprintf(&adr, `<p><strong>Horaires :</strong> %s</p>`, components.Echapper(sp.Horaires))
 		}
 		b.WriteString(components.Carte("Adresse et horaires des entraînements", components.HTML(adr.String())))
 		b.WriteString(`</div>`)
 
-		// [13] S'INSCRIRE + [14] résultats
-		b.WriteString(`<div class="grille-2">`)
-		var inscr strings.Builder
-		inscr.WriteString(`<p>Inscris-toi à la section pour participer aux entraînements et compétitions.</p>`)
+		// [13] S'INSCRIRE + [14] RÉSULTATS : deux boutons côte à côte.
+		b.WriteString(`<div class="rangee-boutons">`)
 		// Phase 1A : non connecté -> /connexion (décision revue 3).
-		inscr.WriteString(components.Bouton("S'INSCRIRE", "/connexion"))
-		b.WriteString(components.Carte("Inscription", components.HTML(inscr.String())))
-
-		var res strings.Builder
-		trouve := false
-		for _, sc := range n.Stockage().Resultats().Scores {
-			if sc.Sport == sp.Nom {
-				trouve = true
-				fmt.Fprintf(&res, `<p><strong>%s</strong> — %s : <strong>%s</strong> (%s)</p>`,
-					components.Echapper(sc.Adversaire), components.Echapper(sc.Sport),
-					components.Echapper(sc.Score), components.Echapper(sc.Date))
-			}
-		}
-		if !trouve {
-			res.WriteString(`<p>Aucun résultat récent.</p>`)
-		}
-		b.WriteString(components.Carte("Résultats", components.HTML(res.String())))
+		b.WriteString(components.Bouton("S'INSCRIRE", "/connexion"))
+		b.WriteString(components.BoutonSecondaire("RÉSULTATS", "/competitions"))
 		b.WriteString(`</div>`)
 
-		// [15] case décorative contenant les cases [16]
+		// [15] case décorative + petites cases [16] (compétitions ouvertes).
 		ouverts := n.Stockage().EvenementsOuverts()
 		if len(ouverts) > 0 {
 			var cases strings.Builder

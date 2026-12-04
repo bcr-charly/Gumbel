@@ -36,7 +36,7 @@ func NewRouter(n *kernel.Noyau) *http.ServeMux {
 	mux.HandleFunc("GET /mentions-legales", mentionsLegales(n))
 	mux.HandleFunc("GET /sante", sante(n))
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		http.Error(w, "page introuvable", http.StatusNotFound)
+		pageErreur(w, http.StatusNotFound, "Page introuvable", "Cette page n'existe pas.")
 	})
 	return mux
 }
@@ -58,7 +58,7 @@ func mentionsLegales(n *kernel.Noyau) http.HandlerFunc {
 		Rendre(w, Page{
 			Titre: "Mentions légales",
 			Contenu: components.HTML(
-				`<h1>Mentions légales</h1><p>Page en cours de rédaction. Le contenu définitif sera publié par le BDS de l'ENSIIE.</p>`),
+				`<div class="page-centree"><div class="carte-formulaire"><h1>Mentions légales</h1><p>Page en cours de rédaction. Le contenu définitif sera publié par le BDS de l'ENSIIE.</p></div></div>`),
 		})
 	}
 }
@@ -69,7 +69,7 @@ func adminPlaceholder(n *kernel.Noyau) http.HandlerFunc {
 		Rendre(w, Page{
 			Titre: "Administration",
 			Contenu: components.HTML(
-				`<h1>Administration</h1><p>Réservée au rôle <strong>admin</strong>. Disponible en phase 1B (validation des comptes, gestion des rôles).</p>`),
+				`<div class="page-centree"><div class="carte-formulaire"><h1>Administration</h1><p>Réservée au rôle <strong>admin</strong>. Disponible en phase 1B (validation des comptes, gestion des rôles).</p></div></div>`),
 		})
 	}
 }
