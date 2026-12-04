@@ -1,0 +1,10 @@
+# Configuration de l'instance Gumbel.
+# Modifiable sans recompilation : éditer puis recharger le serveur (SIGHUP).
+# La palette graphique du BDS n'est PAS ici : elle est fixée dans le code.
+
+port=8080
+nom=BDS ENSIIE
+domaine=bds.iiens.net
+chemin_contenu=contenu
+chemin_base=data/bds.db
+duree_session_jours=30

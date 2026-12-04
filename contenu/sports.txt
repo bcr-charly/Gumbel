@@ -1,0 +1,100 @@
+# Sports du BDS — un bloc [sport] par sport.
+# Voir docs/FORMAT-CONTENU.md pour la syntaxe.
+
+[sport]
+slug: rugby
+nom: Rugby
+responsable: Lucas Martin
+contact: rugby@bds.iiens.net
+creneaux: mardi 18h-20h, jeudi 18h-20h
+adresse: Stade municipal, 5 rue des Sports, 91000 Évry
+photo: /assets/logo.png
+description: Section rugby de l'ENSIIE, entraînements et compétitions FFSU.
+
+[sport]
+slug: foot
+nom: Foot
+responsable: Sarah Benali
+contact: foot@bds.iiens.net
+creneaux: lundi 18h-20h, mercredi 18h-20h
+adresse: Stade municipal, 5 rue des Sports, 91000 Évry
+horaires: lundi et mercredi 18h-20h
+photo: /assets/logo.png
+description: Football à 11, tournois inter-écoles toute l'année.
+
+[sport]
+slug: basket
+nom: Basket
+responsable: Thomas Roche
+contact: basket@bds.iiens.net
+creneaux: mardi 20h-22h, vendredi 18h-20h
+adresse: Gymnase de l'ENSIIE, 1 place de l'École, 91000 Évry
+horaires: mardi 20h-22h, vendredi 18h-20h
+photo: /assets/logo.png
+description: Basket en salle, équipe engagée en championnat FFSU.
+
+[sport]
+slug: volley
+nom: Volley
+responsable: Inès Dubois
+contact: volley@bds.iiens.net
+creneaux: jeudi 20h-22h
+adresse: Gymnase de l'ENSIIE, 1 place de l'École, 91000 Évry
+horaires: jeudi 20h-22h
+photo: /assets/logo.png
+description: Volley-ball loisir et compétition.
+
+[sport]
+slug: badminton
+nom: Badminton
+responsable: Camille Petit
+contact: badminton@bds.iiens.net
+creneaux: mercredi 20h-22h, samedi 10h-12h
+adresse: Gymnase de l'ENSIIE, 1 place de l'École, 91000 Évry
+horaires: mercredi 20h-22h, samedi 10h-12h
+photo: /assets/logo.png
+description: Badminton en simple et double.
+
+[sport]
+slug: arts-martiaux
+nom: Arts martiaux
+responsable: Yanis Kaci
+contact: arts-martiaux@bds.iiens.net
+creneaux: lundi 20h-22h, jeudi 20h-22h
+adresse: Dojo municipal, 12 avenue de la République, 91000 Évry
+horaires: lundi et jeudi 20h-22h
+photo: /assets/logo.png
+description: Judo et jujitsu, tous niveaux.
+
+[sport]
+slug: muscu
+nom: Musculation
+responsable: Emma Leroy
+contact: muscu@bds.iiens.net
+creneaux: lundi au vendredi 7h-22h
+adresse: Salle de musculation de l'ENSIIE, 1 place de l'École, 91000 Évry
+horaires: lundi au vendredi 7h-22h
+photo: /assets/logo.png
+description: Salle de musculation en accès libre pour les adhérents.
+
+[sport]
+slug: course
+nom: Course à pied
+responsable: Hugo Fournier
+contact: course@bds.iiens.net
+creneaux: mardi 7h-8h, vendredi 7h-8h
+adresse: Départ devant l'entrée de l'ENSIIE
+horaires: mardi et vendredi 7h-8h
+photo: /assets/logo.png
+description: Sorties running hebdomadaires, 5 à 15 km.
+
+[sport]
+slug: natation
+nom: Natation
+responsable: Léa Moreau
+contact: natation@bds.iiens.net
+creneaux: mercredi 19h-20h30
+adresse: Piscine municipale, 3 rue de la Piscine, 91000 Évry
+horaires: mercredi 19h-20h30
+photo: /assets/logo.png
+description: Natation loisir et perfectionnement.

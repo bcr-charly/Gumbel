@@ -1,0 +1,29 @@
+# Membres du BDS — un bloc [membre] par membre.
+
+[membre]
+nom: Cretaine
+prenom: Charly
+role: Président
+contact: president@bds.iiens.net
+photo: /assets/logo.png
+
+[membre]
+nom: Benali
+prenom: Sarah
+role: Vice-présidente
+contact: vice-presidente@bds.iiens.net
+photo: /assets/logo.png
+
+[membre]
+nom: Roche
+prenom: Thomas
+role: Trésorier
+contact: tresorier@bds.iiens.net
+photo: /assets/logo.png
+
+[membre]
+nom: Dubois
+prenom: Inès
+role: Secrétaire
+contact: secretaire@bds.iiens.net
+photo: /assets/logo.png

@@ -1,0 +1,13 @@
+# Chiffres clés du BDS — un bloc [stat] par statistique.
+
+[stat]
+cle: adhérents
+valeur: 320
+
+[stat]
+cle: sports proposés
+valeur: 9
+
+[stat]
+cle: événements par an
+valeur: 12

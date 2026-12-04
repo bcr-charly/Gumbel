@@ -1,0 +1,19 @@
+# Compétitions et résultats (FFSU) — un bloc [competition] par compétition.
+
+[competition]
+nom: Championnat FFSU rugby
+date: 2026-03-05
+lieu: Vaires-sur-Marne
+resultats: ENSIIE 17 - 12 Université Paris-Saclay, qualification en quarts.
+
+[competition]
+nom: Championnat FFSU basket
+date: 2026-02-26
+lieu: Créteil
+resultats: ENSIIE 68 - 71 Télécom SudParis, élimination en huitièmes.
+
+[competition]
+nom: Cross FFSU régional
+date: 2026-02-12
+lieu: Vincennes
+resultats: 3e place par équipes, 12e individuel (FISE).

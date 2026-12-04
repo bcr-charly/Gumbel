@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Titre}} — BDS ENSIIE</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+</head>
+<body>
+  <header class="site">
+    <a class="logo" href="/" aria-label="Accueil BDS ENSIIE">
+      <img src="/assets/logo.png" alt="Logo BDS ENSIIE">
+    </a>
+    <nav class="principale">
+      <a href="/sports" class="{{if eq .Actif "sports"}}actif{{end}}">Sports</a>
+      <a href="/bds" class="{{if eq .Actif "bds"}}actif{{end}}">BDS</a>
+      <a href="/evenements" class="{{if eq .Actif "evenements"}}actif{{end}}">Événements</a>
+      <a href="/competitions" class="{{if eq .Actif "competitions"}}actif{{end}}">Compétitions</a>
+      <a href="/actus" class="{{if eq .Actif "actus"}}actif{{end}}">Actus</a>
+      <a href="/clubs" class="{{if eq .Actif "clubs"}}actif{{end}}">Clubs</a>
+    </nav>
+    <a class="bouton secondaire" href="/connexion">Connexion</a>
+  </header>
+  <main>
+    {{.Contenu}}
+  </main>
+  <footer class="site">
+    <nav>
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="/connexion">Connexion</a>
+      <a href="/inscription">Inscription</a>
+    </nav>
+    <div>BDS de l'ENSIIE — Gumbel</div>
+  </footer>
+</body>
+</html>

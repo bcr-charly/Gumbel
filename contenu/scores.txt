@@ -1,0 +1,20 @@
+# Résultats récents — alimente les cases [6] (accueil) et [14] (page sport).
+# [resultats] actif: non -> la case [6] disparaît de l'accueil et la case [7]
+# s'élargit sur toute la largeur.
+
+[resultats]
+actif: oui
+
+[score]
+sport: Rugby
+adversaire: Université Paris-Saclay
+score: 24 - 10
+date: 2026-05-16
+lieu: Évry
+
+[score]
+sport: Basket
+adversaire: Télécom SudParis
+score: 61 - 58
+date: 2026-05-15
+lieu: Créteil

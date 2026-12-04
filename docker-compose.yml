@@ -1,0 +1,14 @@
+# Compose minimal : le conteneur + deux volumes (contenu/, bds.db).
+# Les secrets passent par l'environnement, jamais dans l'image.
+services:
+  gumbel:
+    image: ghcr.io/bcr-charly/gumbel:latest
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - GUMBEL_SECRET=${GUMBEL_SECRET:?définir GUMBEL_SECRET dans l'environnement}
+    volumes:
+      - ./contenu:/app/contenu
+      - ./data:/app/data
+    restart: unless-stopped

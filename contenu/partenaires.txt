@@ -1,0 +1,11 @@
+# Partenaires du BDS — un bloc [partenaire] par partenaire.
+
+[partenaire]
+nom: ARISE
+url: https://arise.iiens.net
+logo: /assets/logo.png
+
+[partenaire]
+nom: ENSIIE
+url: https://www.ensiie.fr
+logo: /assets/logo.png

@@ -1,0 +1,308 @@
+/* Gumbel — palette BDS fixée dans le code (pas de palette éditable).
+   F87908 orange électrique (principal), F89B18 secondaire, FFB52E accent,
+   F7C66A relief/dégradé, C94A0A contours, 8A1808 ombres rouille foncé,
+   FFF4DF ivoire et FFFFFF blanc (fonds). */
+
+:root {
+  --orange: #F87908;
+  --orange-secondaire: #F89B18;
+  --accent: #FFB52E;
+  --relief: #F7C66A;
+  --contour: #C94A0A;
+  --ombre: #8A1808;
+  --ivoire: #FFF4DF;
+  --blanc: #FFFFFF;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--blanc);
+  color: #2b2b2b;
+}
+
+/* ---- En-tête fixe : [1] logo, [2] nav, [3] connexion ---- */
+header.site {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.5rem 1.25rem;
+  background: var(--blanc);
+  border-bottom: 3px solid var(--orange);
+  box-shadow: 0 2px 6px rgba(138, 24, 8, 0.25);
+}
+
+header.site .logo img {
+  height: 56px;
+  display: block;
+}
+
+nav.principale {
+  display: flex;
+  gap: 0.25rem;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+nav.principale a {
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--contour);
+  border: 2px solid transparent;
+}
+
+nav.principale a:hover { background: var(--ivoire); border-color: var(--relief); }
+nav.principale a.actif { background: var(--orange); color: var(--blanc); }
+
+a.bouton, button.bouton {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  border: 2px solid var(--contour);
+  background: var(--orange);
+  color: var(--blanc);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+a.bouton:hover, button.bouton:hover { background: var(--orange-secondaire); }
+
+a.bouton.secondaire, button.bouton.secondaire {
+  background: var(--blanc);
+  color: var(--contour);
+}
+
+a.bouton.secondaire:hover { background: var(--ivoire); }
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+h1 {
+  color: var(--contour);
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.3rem;
+}
+
+h2 { color: var(--orange); }
+
+/* ---- Accueil : grand logo ---- */
+.hero {
+  text-align: center;
+  padding: 2rem 0 1.5rem;
+}
+
+.hero img {
+  max-width: 280px;
+  width: 60%;
+}
+
+/* ---- Grille des sports [5] : 5 colonnes en desktop ---- */
+.grille-sports {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.carte-sport {
+  background: var(--ivoire);
+  border: 2px solid var(--relief);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ombre);
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--relief);
+  transition: transform 0.1s ease;
+}
+
+.carte-sport:hover {
+  transform: translateY(-3px);
+  border-color: var(--orange);
+  background: var(--blanc);
+}
+
+.carte-sport .icone { font-size: 2rem; display: block; margin-bottom: 0.4rem; }
+
+/* ---- Cases [6] et [7] côte à côte ---- */
+.rangee-cases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.rangee-cases.pleine { grid-template-columns: 1fr; }
+
+.case {
+  background: var(--blanc);
+  border: 2px solid var(--orange-secondaire);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 3px 8px rgba(138, 24, 8, 0.15);
+}
+
+.case h2 { margin-top: 0; }
+
+.case .boutons { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
+
+/* ---- Page sport ---- */
+.grille-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.photo-responsable {
+  width: 100%;
+  max-width: 220px;
+  border-radius: 12px;
+  border: 2px solid var(--relief);
+  background: var(--ivoire);
+}
+
+.carte-carte {
+  background: var(--ivoire);
+  border: 2px dashed var(--contour);
+  border-radius: 12px;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--contour);
+  font-weight: 600;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* ---- Case décorative [15] et cases [16] ---- */
+.case-conteneur {
+  border: 3px solid var(--relief);
+  border-radius: 14px;
+  background: var(--ivoire);
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.cases-evenements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.case-evenement {
+  flex: 1 1 140px;
+  max-width: 180px;
+  background: var(--blanc);
+  border: 2px solid var(--orange);
+  border-radius: 12px;
+  padding: 0.9rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ombre);
+  font-weight: 700;
+}
+
+.case-evenement:hover { background: var(--accent); }
+
+/* ---- Formulaires ---- */
+form.formulaire {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 420px;
+}
+
+form.formulaire label { font-weight: 600; color: var(--contour); }
+
+form.formulaire input, form.formulaire select {
+  padding: 0.5rem 0.7rem;
+  border: 2px solid var(--relief);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: var(--blanc);
+}
+
+form.formulaire input:focus, form.formulaire select:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.message {
+  background: var(--ivoire);
+  border: 2px solid var(--accent);
+  border-left: 6px solid var(--orange);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0;
+  font-weight: 600;
+}
+
+/* ---- Listes (actus, compétitions, clubs, équipe) ---- */
+.liste-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.carte {
+  background: var(--blanc);
+  border: 2px solid var(--relief);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 2px 5px rgba(138, 24, 8, 0.12);
+}
+
+.carte h3 { margin: 0 0 0.4rem; color: var(--orange); }
+
+.carte .date { color: var(--contour); font-size: 0.85rem; font-weight: 600; }
+
+/* ---- Pied de page [8] ---- */
+footer.site {
+  background: var(--ivoire);
+  border-top: 3px solid var(--orange);
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--ombre);
+}
+
+footer.site nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+footer.site a { color: var(--contour); font-weight: 600; }
+
+/* ---- Mobile : la grille passe en 2-3 colonnes, les cases s'empilent ---- */
+@media (max-width: 900px) {
+  .grille-sports { grid-template-columns: repeat(3, 1fr); }
+  .rangee-cases, .grille-2, .deux-colonnes { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .grille-sports { grid-template-columns: repeat(2, 1fr); }
+  header.site { flex-wrap: wrap; gap: 0.5rem; }
+}
