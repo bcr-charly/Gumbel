@@ -1,29 +1,97 @@
-# Membres du BDS — un bloc [membre] par membre.
+# Membres du bureau — repris du repo V1 (Site-Web-BDS-ENSIIE), les membres sont les mêmes.
+# Un bloc [membre] par membre : prenom, role (fonction), photo, contact optionnel.
 
 [membre]
-nom: Cretaine
-prenom: Charly
+prenom: Ethan
 role: Président
-contact: president@bds.iiens.net
-photo: /assets/logo.png
+photo: /assets/membres/ethan.jpg
 
 [membre]
-nom: Benali
-prenom: Sarah
-role: Vice-présidente
-contact: vice-presidente@bds.iiens.net
-photo: /assets/logo.png
+prenom: Maxime
+role: Vice-président
+photo: /assets/membres/membre.svg
 
 [membre]
-nom: Roche
-prenom: Thomas
-role: Trésorier
-contact: tresorier@bds.iiens.net
-photo: /assets/logo.png
+prenom: Jodie
+role: Trésorière
+photo: /assets/membres/jodie.jpg
 
 [membre]
-nom: Dubois
-prenom: Inès
-role: Secrétaire
-contact: secretaire@bds.iiens.net
-photo: /assets/logo.png
+prenom: Joseph
+role: Secrétaire général · chargé RE
+photo: /assets/membres/joseph.jpg
+
+[membre]
+prenom: Maxime P
+role: Respo logi · chargé compet
+photo: /assets/membres/membre.svg
+
+[membre]
+prenom: Esteban
+role: Respo compétition
+photo: /assets/membres/esteban.jpg
+
+[membre]
+prenom: Juliette
+role: Respo comm
+photo: /assets/membres/juliette.jpg
+
+[membre]
+prenom: Martha
+role: Respo innov · chargé compet
+photo: /assets/membres/membre.svg
+
+[membre]
+prenom: Mina
+role: Chargée com · présidente de Dièse
+photo: /assets/membres/membre.svg
+
+[membre]
+prenom: Julien
+role: Chargé com
+photo: /assets/membres/julien.jpg
+
+[membre]
+prenom: Baptiste
+role: Chargé logi
+photo: /assets/membres/membre.svg
+
+[membre]
+prenom: Emma
+role: Chargée logi
+photo: /assets/membres/emma.jpg
+
+[membre]
+prenom: Loïc
+role: Chargé com
+photo: /assets/membres/loic.jpg
+
+[membre]
+prenom: Ludivine
+role: Vice secrétaire
+photo: /assets/membres/membre.svg
+
+[membre]
+prenom: Maël
+role: Respo RE
+photo: /assets/membres/membre.svg
+
+[membre]
+prenom: Max
+role: Chargé logi
+photo: /assets/membres/membre.svg
+
+[membre]
+prenom: Paul
+role: Respo soirées · chargé innov
+photo: /assets/membres/membre.svg
+
+[membre]
+prenom: An Lâm
+role: Chargé com
+photo: /assets/membres/membre.svg
+
+[membre]
+prenom: Charly
+role: Chargé com · chargé relations RE · respo DSI
+photo: /assets/membres/membre.svg

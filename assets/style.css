@@ -20,27 +20,45 @@
 
 body {
   margin: 0;
+  padding-top: 64px; /* le header fixe recouvre le haut */
   font-family: system-ui, "Segoe UI", Arial, sans-serif;
   background: var(--blanc);
   color: var(--texte);
   line-height: 1.5;
 }
 
-/* ---- Header persistant : logo | nav | SE CONNECTER ---- */
+/* ---- Logo BDS détaché du header : fixe en haut à gauche, toujours visible ---- */
+.logo-fixe {
+  position: fixed;
+  top: 6px;
+  left: 14px;
+  z-index: 30;
+}
+
+.logo-fixe img {
+  height: 52px;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(138, 24, 8, 0.35));
+}
+
+/* ---- Header fixe : disparaît au scroll vers le bas (.cache), réapparaît en haut ---- */
 header.site {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 10;
+  left: 0;
+  right: 0;
+  z-index: 20;
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  padding: 0.6rem 1.25rem;
+  padding: 0.6rem 1.25rem 0.6rem 96px; /* espace pour le logo détaché */
   background: var(--blanc);
   border-bottom: 2px solid var(--contour);
   box-shadow: 0 2px 8px rgba(138, 24, 8, 0.18);
+  transition: transform 0.3s ease;
 }
 
-header.site .logo img { height: 52px; display: block; }
+header.site.cache { transform: translateY(-110%); }
 
 nav.principale {
   display: flex;
@@ -90,6 +108,12 @@ main {
   padding: 1.5rem 1.25rem 3rem;
 }
 
+/* Page d'accueil : occupe tout l'écran */
+main.plein-ecran {
+  max-width: none;
+  padding: 0 0 3rem;
+}
+
 h1 {
   font-size: 2rem;
   font-weight: 800;
@@ -115,66 +139,89 @@ h2 { color: var(--orange); }
   letter-spacing: 0.03em;
 }
 
-/* ---- Hero accueil : grand logo centre sur fond ivoire + nom ---- */
+/* ---- Hero accueil : photo d'équipe en arrière-plan, logo centré, plein écran ---- */
 .hero {
-  background: var(--ivoire);
-  border: 2px solid var(--relief);
-  border-radius: 16px;
-  text-align: center;
-  padding: 2.5rem 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.hero img { max-width: 240px; width: 55%; }
-
-.hero .nom-site {
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: var(--contour);
-  letter-spacing: 0.05em;
-  margin-top: 0.5rem;
-}
-
-/* ---- Grille des sports : 9 cases carrees en 3 x 3 (desktop) ---- */
-.grille-sports {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  margin: 1.5rem 0;
-}
-
-.carte-sport {
-  aspect-ratio: 1 / 1;
+  position: relative;
+  min-height: calc(100vh - 64px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  background: var(--ivoire);
+  background: url("/assets/fond-accueil.jpg") center / cover no-repeat;
+  text-align: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 244, 223, 0.25);
+}
+
+.hero > * { position: relative; }
+
+.hero img.logo-grand {
+  max-width: 300px;
+  width: 60%;
+  filter: drop-shadow(0 6px 16px rgba(138, 24, 8, 0.45));
+}
+
+.hero .nom-site {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--blanc);
+  letter-spacing: 0.08em;
+  margin-top: 0.75rem;
+  text-shadow: 0 2px 10px rgba(138, 24, 8, 0.8);
+}
+
+/* ---- Grille des sports : grandes cases pleine largeur, photo en fond ---- */
+.grille-sports {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.carte-sport {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
   border: 2px solid var(--contour);
   border-radius: 14px;
+  overflow: hidden;
   text-decoration: none;
-  color: var(--texte);
-  font-weight: 700;
-  font-size: 1.1rem;
+  color: var(--blanc);
+  font-weight: 800;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  background-size: cover;
+  background-position: center;
   box-shadow: 0 4px 8px rgba(138, 24, 8, 0.15);
-  transition: transform 0.12s ease, background 0.12s ease;
+  transition: transform 0.12s ease;
 }
 
-.carte-sport:hover {
-  transform: translateY(-3px);
-  background: var(--blanc);
-  border-color: var(--orange);
+.carte-sport:hover { transform: scale(1.01); }
+
+.carte-sport .fond {
+  position: absolute;
+  inset: 0;
+  background: rgba(138, 24, 8, 0.35);
 }
 
-.carte-sport .icone svg { width: 44px; height: 44px; }
+.carte-sport .nom { position: relative; }
 
-/* ---- Rangee de deux cases [6] / [7] ---- */
+/* ---- Cases [6] / [7] : pleine largeur, empilées sur l'accueil ---- */
 .rangee-cases {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
-  margin: 1.25rem 0;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: 0 1rem;
 }
 
 .rangee-cases.pleine { grid-template-columns: 1fr; }
@@ -316,9 +363,6 @@ form.formulaire input:focus, form.formulaire select:focus {
   cursor: pointer;
 }
 
-.bascule input[type="radio"]:checked + label,
-.bascule label:has(+ input:checked) { background: var(--orange); color: var(--blanc); }
-
 .bascule input[type="radio"]:checked + label { background: var(--orange); color: var(--blanc); }
 
 form.formulaire .bouton { width: 100%; padding: 0.8rem; font-size: 1.1rem; margin-top: 0.4rem; }
@@ -382,14 +426,14 @@ footer.site a { color: var(--contour); font-weight: 600; }
 
 /* ---- Responsive : grilles en 2-3 colonnes puis empilement ---- */
 @media (max-width: 900px) {
-  .grille-sports { grid-template-columns: repeat(3, 1fr); }
   .grille-equipe { grid-template-columns: repeat(3, 1fr); }
-  .rangee-cases, .grille-2 { grid-template-columns: 1fr; }
+  .grille-2 { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 560px) {
-  .grille-sports { grid-template-columns: repeat(2, 1fr); }
   .grille-equipe { grid-template-columns: repeat(2, 1fr); }
-  header.site { flex-wrap: wrap; gap: 0.5rem; }
+  header.site { flex-wrap: wrap; gap: 0.5rem; padding-left: 84px; }
+  .logo-fixe img { height: 42px; }
   .titre-sport { font-size: 2rem; }
+  .carte-sport { min-height: 110px; font-size: 1.2rem; }
 }

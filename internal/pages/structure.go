@@ -14,9 +14,11 @@ var tplFS embed.FS
 var gabarit = template.Must(template.New("gumbel").ParseFS(tplFS, "tpl/*.html"))
 
 // Page transporte les données d'une page vers le gabarit.
+// Large = "plein-ecran" pour une page en pleine largeur (accueil).
 type Page struct {
 	Titre   string
 	Actif   string
+	Large   string
 	Contenu template.HTML
 }
 

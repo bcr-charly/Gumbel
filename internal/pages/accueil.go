@@ -9,31 +9,33 @@ import (
 	"gumbel/internal/kernel"
 )
 
-// accueil rend la page d'accueil (design de reference, section 3) :
-// hero ivoire avec grand logo + nom, grille 3x3 des sports [5],
-// résultats du week-end [6], inscriptions compétitions [7].
+// accueil rend la page d'accueil : plein écran, photo d'équipe en arrière-plan,
+// logo BDS centré, puis grandes cases sports pleine largeur, puis cases [6] et [7].
 func accueil(n *kernel.Noyau) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		stock := n.Stockage()
 
 		var b strings.Builder
-		// Zone hero : grand logo centré sur fond ivoire + nom du site.
-		b.WriteString(`<div class="hero"><img src="/assets/logo.png" alt="Logo BDS ENSIIE"><div class="nom-site">BDS ENSIIE</div></div>`)
+		// Hero plein écran : photo du BDS en fond, logo centré (pas de rectangle autour).
+		b.WriteString(`<div class="hero"><img class="logo-grand" src="/assets/logo.png" alt="Logo BDS ENSIIE"><div class="nom-site">BDS ENSIIE</div></div>`)
 
-		// Grille des sports [5] : 9 cases carrées en 3 x 3.
+		// Grille des sports [5] : grandes cases pleine largeur avec photo du sport.
 		b.WriteString(`<section class="grille-sports" aria-label="Sports">`)
 		for _, sp := range stock.Sports() {
-			fmt.Fprintf(&b, `<a class="carte-sport" href="/sport/%s"><span class="icone">%s</span><span>%s</span></a>`,
-				components.Echapper(sp.Slug), components.IconeSport(), components.Echapper(sp.Nom))
+			photo := sp.Photo
+			if photo == "" {
+				photo = "/assets/logo.png"
+			}
+			fmt.Fprintf(&b, `<a class="carte-sport" href="/sport/%s" style="background-image:url('%s')"><span class="fond"></span><span class="nom">%s</span></a>`,
+				components.Echapper(sp.Slug), components.Echapper(photo), components.Echapper(sp.Nom))
 		}
 		b.WriteString(`</section>`)
 
-		// Cases [6] et [7] côte à côte.
+		// Cases [6] et [7] : pleine largeur, empilées.
 		res := stock.Resultats()
 		ouverts := stock.EvenementsOuverts()
 		classe := "rangee-cases"
 		if !res.Actif || len(res.Scores) == 0 {
-			// Case [6] désactivée : elle disparaît, [7] occupe toute la largeur.
 			classe = "rangee-cases pleine"
 		}
 		fmt.Fprintf(&b, `<div class="%s">`, classe)
@@ -67,6 +69,6 @@ func accueil(n *kernel.Noyau) http.HandlerFunc {
 
 		b.WriteString(`</div>`)
 
-		Rendre(w, Page{Titre: "Accueil", Actif: "", Contenu: components.HTML(b.String())})
+		Rendre(w, Page{Titre: "Accueil", Actif: "", Large: "plein-ecran", Contenu: components.HTML(b.String())})
 	}
 }

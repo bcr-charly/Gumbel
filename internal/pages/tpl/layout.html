@@ -8,10 +8,12 @@
   <link rel="icon" href="/assets/logo.png" type="image/png">
 </head>
 <body>
-  <header class="site">
-    <a class="logo" href="/" aria-label="Retour à l'accueil — BDS ENSIIE">
-      <img src="/assets/logo.png" alt="Logo BDS ENSIIE">
-    </a>
+  <!-- Logo BDS : détaché du header, fixe en haut à gauche, cliquable -> accueil -->
+  <a class="logo-fixe" href="/" aria-label="Retour à l'accueil — BDS ENSIIE">
+    <img src="/assets/logo.png" alt="Logo BDS ENSIIE">
+  </a>
+  <!-- Header : disparaît au défilement vers le bas, réapparaît quand la souris remonte en haut -->
+  <header class="site" id="header">
     <nav class="principale">
       <a href="/sports" class="{{if eq .Actif "sports"}}actif{{end}}">sport</a>
       <a href="/bds" class="{{if eq .Actif "bds"}}actif{{end}}">BDS</a>
@@ -22,7 +24,7 @@
     </nav>
     <a class="bouton" href="/connexion">SE CONNECTER</a>
   </header>
-  <main>
+  <main class="{{.Large}}">
     {{.Contenu}}
   </main>
   <footer class="site">
@@ -31,5 +33,22 @@
     </nav>
     <div>BDS de l'ENSIIE — Gumbel</div>
   </footer>
+  <script>
+    // Header auto-masqué : disparaît au scroll vers le bas,
+    // réapparaît en approchant la souris du haut de l'écran (ou au scroll vers le haut).
+    (function () {
+      var header = document.getElementById('header');
+      var dernierY = window.scrollY;
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY;
+        if (y > dernierY && y > 80) { header.classList.add('cache'); }
+        else { header.classList.remove('cache'); }
+        dernierY = y;
+      }, { passive: true });
+      window.addEventListener('mousemove', function (e) {
+        if (e.clientY < 60) { header.classList.remove('cache'); }
+      }, { passive: true });
+    })();
+  </script>
 </body>
 </html>

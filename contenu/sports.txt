@@ -9,7 +9,7 @@ fonction: Responsable sport
 contact: rugby@bds.iiens.net
 creneaux: mardi 18h-20h, jeudi 18h-20h
 adresse: Stade municipal, 5 rue des Sports, 91000 Évry
-photo: /assets/logo.png
+photo: /assets/sports/rugby.webp
 description: Section rugby de l'ENSIIE, entraînements et compétitions FFSU.
 
 [sport]
@@ -21,7 +21,7 @@ contact: foot@bds.iiens.net
 creneaux: lundi 18h-20h, mercredi 18h-20h
 adresse: Stade municipal, 5 rue des Sports, 91000 Évry
 horaires: lundi et mercredi 18h-20h
-photo: /assets/logo.png
+photo: /assets/sports/foot.jpg
 description: Football à 11, tournois inter-écoles toute l'année.
 
 [sport]
@@ -33,7 +33,7 @@ contact: basket@bds.iiens.net
 creneaux: mardi 20h-22h, vendredi 18h-20h
 adresse: Gymnase de l'ENSIIE, 1 place de l'École, 91000 Évry
 horaires: mardi 20h-22h, vendredi 18h-20h
-photo: /assets/logo.png
+photo: /assets/sports/basket.jpg
 description: Basket en salle, équipe engagée en championnat FFSU.
 
 [sport]
@@ -45,7 +45,7 @@ contact: volley@bds.iiens.net
 creneaux: jeudi 20h-22h
 adresse: Gymnase de l'ENSIIE, 1 place de l'École, 91000 Évry
 horaires: jeudi 20h-22h
-photo: /assets/logo.png
+photo: /assets/sports/volley.jpg
 description: Volley-ball loisir et compétition.
 
 [sport]
@@ -57,7 +57,7 @@ contact: badminton@bds.iiens.net
 creneaux: mercredi 20h-22h, samedi 10h-12h
 adresse: Gymnase de l'ENSIIE, 1 place de l'École, 91000 Évry
 horaires: mercredi 20h-22h, samedi 10h-12h
-photo: /assets/logo.png
+photo: /assets/sports/badminton.jpg
 description: Badminton en simple et double.
 
 [sport]
@@ -69,7 +69,7 @@ contact: arts-martiaux@bds.iiens.net
 creneaux: lundi 20h-22h, jeudi 20h-22h
 adresse: Dojo municipal, 12 avenue de la République, 91000 Évry
 horaires: lundi et jeudi 20h-22h
-photo: /assets/logo.png
+photo: /assets/sports/arts-martiaux.jpg
 description: Judo et jujitsu, tous niveaux.
 
 [sport]
@@ -81,7 +81,7 @@ contact: muscu@bds.iiens.net
 creneaux: lundi au vendredi 7h-22h
 adresse: Salle de musculation de l'ENSIIE, 1 place de l'École, 91000 Évry
 horaires: lundi au vendredi 7h-22h
-photo: /assets/logo.png
+photo: /assets/sports/muscu.jpg
 description: Salle de musculation en accès libre pour les adhérents.
 
 [sport]
@@ -93,7 +93,7 @@ contact: course@bds.iiens.net
 creneaux: mardi 7h-8h, vendredi 7h-8h
 adresse: Départ devant l'entrée de l'ENSIIE
 horaires: mardi et vendredi 7h-8h
-photo: /assets/logo.png
+photo: /assets/sports/course.webp
 description: Sorties running hebdomadaires, 5 à 15 km.
 
 [sport]
@@ -105,5 +105,5 @@ contact: natation@bds.iiens.net
 creneaux: mercredi 19h-20h30
 adresse: Piscine municipale, 3 rue de la Piscine, 91000 Évry
 horaires: mercredi 19h-20h30
-photo: /assets/logo.png
+photo: /assets/sports/natation.jpg
 description: Natation loisir et perfectionnement.
