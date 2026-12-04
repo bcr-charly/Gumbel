@@ -129,6 +129,7 @@ type Sport struct {
 	Slug        string
 	Nom         string
 	Responsable string
+	Fonction    string
 	Contact     string
 	Creneaux    string
 	Adresse     string
@@ -147,6 +148,7 @@ func (s *Stockage) Sports() []Sport {
 			Slug:        b["slug"],
 			Nom:         b["nom"],
 			Responsable: b["responsable"],
+			Fonction:    b["fonction"],
 			Contact:     b["contact"],
 			Creneaux:    b["creneaux"],
 			Adresse:     b["adresse"],

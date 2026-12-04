@@ -9,27 +9,25 @@
 </head>
 <body>
   <header class="site">
-    <a class="logo" href="/" aria-label="Accueil BDS ENSIIE">
+    <a class="logo" href="/" aria-label="Retour à l'accueil — BDS ENSIIE">
       <img src="/assets/logo.png" alt="Logo BDS ENSIIE">
     </a>
     <nav class="principale">
-      <a href="/sports" class="{{if eq .Actif "sports"}}actif{{end}}">Sports</a>
+      <a href="/sports" class="{{if eq .Actif "sports"}}actif{{end}}">sport</a>
       <a href="/bds" class="{{if eq .Actif "bds"}}actif{{end}}">BDS</a>
-      <a href="/evenements" class="{{if eq .Actif "evenements"}}actif{{end}}">Événements</a>
-      <a href="/competitions" class="{{if eq .Actif "competitions"}}actif{{end}}">Compétitions</a>
-      <a href="/actus" class="{{if eq .Actif "actus"}}actif{{end}}">Actus</a>
-      <a href="/clubs" class="{{if eq .Actif "clubs"}}actif{{end}}">Clubs</a>
+      <a href="/evenements" class="{{if eq .Actif "evenements"}}actif{{end}}">évenements</a>
+      <a href="/actus" class="{{if eq .Actif "actus"}}actif{{end}}">actualités</a>
+      <a href="/competitions" class="{{if eq .Actif "competitions"}}actif{{end}}">compétitions</a>
+      <a href="/clubs" class="{{if eq .Actif "clubs"}}actif{{end}}">clubs</a>
     </nav>
-    <a class="bouton secondaire" href="/connexion">Connexion</a>
+    <a class="bouton" href="/connexion">SE CONNECTER</a>
   </header>
   <main>
     {{.Contenu}}
   </main>
   <footer class="site">
     <nav>
-      <a href="/mentions-legales">Mentions légales</a>
-      <a href="/connexion">Connexion</a>
-      <a href="/inscription">Inscription</a>
+      <a href="/mentions-legales">mentions légales</a>
     </nav>
     <div>BDS de l'ENSIIE — Gumbel</div>
   </footer>

@@ -2,52 +2,53 @@ package pages
 
 import (
 	"net/http"
-	"strings"
 
 	"gumbel/internal/components"
 	"gumbel/internal/kernel"
 )
 
-// connexionGET rend le formulaire de connexion (éléments [18], [19], [20]).
-// Pas de "mot de passe oublié" : réinitialisation uniquement par un admin.
+// connexionGET rend la page de connexion (design de reference section 7) :
+// carte centrée, titre CONNEXION, email, mot de passe, bascule vers
+// l'inscription. Pas de lien « mot de passe oublié » (réservé à l'admin).
 func connexionGET(n *kernel.Noyau) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		Rendre(w, Page{
-			Titre: "Connexion",
-			Contenu: components.HTML(formConnexion("") + `<p>` +
-				components.BoutonSecondaire("Créer un compte", "/inscription") + `</p>`),
+			Titre:   "Connexion",
+			Contenu: components.HTML(formConnexion("")),
 		})
 	}
 }
 
-// connexionPOST : phase 1A, aucun compte n'est créé ; on affiche un message informatif.
+// connexionPOST : phase 1A, aucun compte n'est créé ; message informatif.
 func connexionPOST(n *kernel.Noyau) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if err := r.ParseForm(); err != nil {
-			http.Error(w, "formulaire invalide", http.StatusBadRequest)
+			pageErreur(w, http.StatusBadRequest, "Formulaire invalide", "Merci de réessayer.")
 			return
 		}
 		Rendre(w, Page{
 			Titre: "Connexion",
 			Contenu: components.HTML(
 				`<div class="message">La connexion par compte arrive en phase 1B : en attendant, crée un compte puis attends la validation d'un admin.</div>` +
-					formConnexion("") + `<p>` + components.BoutonSecondaire("Créer un compte", "/inscription") + `</p>`),
+					formConnexion("")),
 		})
 	}
 }
 
 func formConnexion(message string) string {
-	var b strings.Builder
+	out := `<div class="carte-formulaire"><h1>Connexion</h1>`
 	if message != "" {
-		b.WriteString(`<div class="message">` + components.Echapper(message) + `</div>`)
+		out += `<div class="message">` + components.Echapper(message) + `</div>`
 	}
-	b.WriteString(`<h1>Connexion</h1>
+	out += `
 <form class="formulaire" method="post" action="/connexion">
-  <label for="email">Email</label>
+  <label for="email">email</label>
   <input id="email" name="email" type="email" required autocomplete="email">
-  <label for="mdp">Mot de passe</label>
+  <label for="mdp">mot de passe</label>
   <input id="mdp" name="mdp" type="password" required autocomplete="current-password">
-  ` + components.BoutonFormulaire("Se connecter") + `
-</form>`)
-	return b.String()
+  ` + components.BoutonFormulaire("SE CONNECTER") + `
+</form>
+<p style="text-align:center">Pas encore de compte ? <a href="/inscription">Créer un compte</a></p>
+</div>`
+	return out
 }

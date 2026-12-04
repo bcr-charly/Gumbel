@@ -25,7 +25,7 @@ autre_cle: autre valeur
 
 | Fichier | Bloc | Clés |
 |---|---|---|
-| `sports.txt` | `[sport]` | `slug` (obligatoire, unique), `nom`, `responsable`, `contact`, `creneaux`, `adresse`, `horaires`, `photo`, `description` |
+| `sports.txt` | `[sport]` | `slug` (obligatoire, unique), `nom`, `responsable`, `fonction`, `contact`, `creneaux`, `adresse`, `horaires`, `photo`, `description` |
 | `evenements.txt` | `[evenement]` | `titre`, `date`, `lieu`, `description`, `inscription` (`ouverte` ou `fermee`), `logo` |
 | `equipe.txt` | `[membre]` | `nom`, `prenom`, `role`, `contact`, `photo` |
 | `competitions.txt` | `[competition]` | `nom`, `date`, `lieu`, `resultats` |

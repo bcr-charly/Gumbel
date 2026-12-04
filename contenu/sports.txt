@@ -5,6 +5,7 @@
 slug: rugby
 nom: Rugby
 responsable: Lucas Martin
+fonction: Responsable sport
 contact: rugby@bds.iiens.net
 creneaux: mardi 18h-20h, jeudi 18h-20h
 adresse: Stade municipal, 5 rue des Sports, 91000 Évry
@@ -15,6 +16,7 @@ description: Section rugby de l'ENSIIE, entraînements et compétitions FFSU.
 slug: foot
 nom: Foot
 responsable: Sarah Benali
+fonction: Responsable sport
 contact: foot@bds.iiens.net
 creneaux: lundi 18h-20h, mercredi 18h-20h
 adresse: Stade municipal, 5 rue des Sports, 91000 Évry
@@ -26,6 +28,7 @@ description: Football à 11, tournois inter-écoles toute l'année.
 slug: basket
 nom: Basket
 responsable: Thomas Roche
+fonction: Responsable sport
 contact: basket@bds.iiens.net
 creneaux: mardi 20h-22h, vendredi 18h-20h
 adresse: Gymnase de l'ENSIIE, 1 place de l'École, 91000 Évry
@@ -37,6 +40,7 @@ description: Basket en salle, équipe engagée en championnat FFSU.
 slug: volley
 nom: Volley
 responsable: Inès Dubois
+fonction: Responsable sport
 contact: volley@bds.iiens.net
 creneaux: jeudi 20h-22h
 adresse: Gymnase de l'ENSIIE, 1 place de l'École, 91000 Évry
@@ -48,6 +52,7 @@ description: Volley-ball loisir et compétition.
 slug: badminton
 nom: Badminton
 responsable: Camille Petit
+fonction: Responsable sport
 contact: badminton@bds.iiens.net
 creneaux: mercredi 20h-22h, samedi 10h-12h
 adresse: Gymnase de l'ENSIIE, 1 place de l'École, 91000 Évry
@@ -59,6 +64,7 @@ description: Badminton en simple et double.
 slug: arts-martiaux
 nom: Arts martiaux
 responsable: Yanis Kaci
+fonction: Responsable sport
 contact: arts-martiaux@bds.iiens.net
 creneaux: lundi 20h-22h, jeudi 20h-22h
 adresse: Dojo municipal, 12 avenue de la République, 91000 Évry
@@ -70,6 +76,7 @@ description: Judo et jujitsu, tous niveaux.
 slug: muscu
 nom: Musculation
 responsable: Emma Leroy
+fonction: Responsable sport
 contact: muscu@bds.iiens.net
 creneaux: lundi au vendredi 7h-22h
 adresse: Salle de musculation de l'ENSIIE, 1 place de l'École, 91000 Évry
@@ -81,6 +88,7 @@ description: Salle de musculation en accès libre pour les adhérents.
 slug: course
 nom: Course à pied
 responsable: Hugo Fournier
+fonction: Responsable sport
 contact: course@bds.iiens.net
 creneaux: mardi 7h-8h, vendredi 7h-8h
 adresse: Départ devant l'entrée de l'ENSIIE
@@ -92,6 +100,7 @@ description: Sorties running hebdomadaires, 5 à 15 km.
 slug: natation
 nom: Natation
 responsable: Léa Moreau
+fonction: Responsable sport
 contact: natation@bds.iiens.net
 creneaux: mercredi 19h-20h30
 adresse: Piscine municipale, 3 rue de la Piscine, 91000 Évry
