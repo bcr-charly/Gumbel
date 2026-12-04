@@ -53,12 +53,19 @@ func sante(n *kernel.Noyau) http.HandlerFunc {
 	}
 }
 
+// mentionsLegales : informations reprises du site V1 (Site-Web-BDS-ENSIIE).
 func mentionsLegales(n *kernel.Noyau) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		Rendre(w, Page{
 			Titre: "Mentions légales",
 			Contenu: components.HTML(
-				`<div class="page-centree"><div class="carte-formulaire"><h1>Mentions légales</h1><p>Page en cours de rédaction. Le contenu définitif sera publié par le BDS de l'ENSIIE.</p></div></div>`),
+				`<div class="page-centree"><div class="carte-formulaire"><h1>Mentions légales</h1>
+<p><strong>Éditeur :</strong> BDS de l'ENSIIE (bureau des sports de l'École nationale supérieure d'informatique pour l'industrie et l'entreprise).</p>
+<p><strong>Adresse :</strong> 1 square de la Résistance, 91025 Évry-Courcouronnes.</p>
+<p><strong>Contact :</strong> <a href="mailto:info@ensiie.fr">info@ensiie.fr</a> — <a href="tel:+33169367350">+33 (0)1 69 36 73 50</a></p>
+<p><strong>Hébergement :</strong> Perso3, serveur mutualisé de l'association ARISE (perso.iiens.net).</p>
+<p>© 2026 BDS ENSIIE — Gumbel. Site en français uniquement.</p>
+</div></div>`),
 		})
 	}
 }

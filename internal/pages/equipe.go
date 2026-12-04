@@ -20,12 +20,11 @@ func equipe(n *kernel.Noyau) http.HandlerFunc {
 			if photo == "" {
 				photo = "/assets/logo.png"
 			}
+			nom := strings.TrimSpace(m.Prenom + " " + m.Nom)
 			var carte strings.Builder
-			fmt.Fprintf(&carte, `<article class="carte membre"><img class="photo-responsable" src="%s" alt="Photo de %s %s"><h3>%s %s</h3><div class="date">%s</div>`,
-				components.Echapper(photo),
-				components.Echapper(m.Prenom), components.Echapper(m.Nom),
-				components.Echapper(m.Prenom), components.Echapper(m.Nom),
-				components.Echapper(m.Role))
+			fmt.Fprintf(&carte, `<article class="carte membre"><img class="photo-responsable" src="%s" alt="Photo de %s"><h3>%s</h3><div class="date">%s</div>`,
+				components.Echapper(photo), components.Echapper(nom),
+				components.Echapper(nom), components.Echapper(m.Role))
 			if m.Contact != "" {
 				fmt.Fprintf(&carte, `<p>Contact : %s</p>`, components.Echapper(m.Contact))
 			}
