@@ -1,0 +1,16 @@
+# Clubs sportifs de l'école — un bloc [club] par club.
+
+[club]
+nom: ENSIIE Escrime
+description: Club d'escrime, épée et fleuret, entraînements le mardi soir.
+contact: escrime@iiens.net
+
+[club]
+nom: ENSIIE Danse
+description: Cours de danse contemporaine et hip-hop, spectacle de fin d'année.
+contact: danse@iiens.net
+
+[club]
+nom: ENSIIE Poker
+description: Club de poker, tournois amicaux le jeudi midi.
+contact: poker@iiens.net

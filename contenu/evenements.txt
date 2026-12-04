@@ -1,0 +1,24 @@
+# Événements / compétitions annoncés — un bloc [evenement] par événement.
+# inscription: ouverte ou fermee (si aucune inscription n'est ouverte,
+# la case [16] n'apparaît pas sur le site).
+
+[evenement]
+titre: Coupe de l'X
+date: 2026-06-12
+lieu: Palaiseau
+inscription: ouverte
+description: Tournoi sportif inter-écoles de l'X, du Supélec et de l'ENSIIE.
+
+[evenement]
+titre: TOSS
+date: 2026-04-18
+lieu: ENSIIE, Évry
+inscription: ouverte
+description: Tournoi omnisports étudiant.
+
+[evenement]
+titre: Raid ENSIIE
+date: 2026-03-21
+lieu: Forêt de Sénart
+inscription: fermee
+description: Raid nature par équipes de 4.

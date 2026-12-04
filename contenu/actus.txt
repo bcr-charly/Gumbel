@@ -1,0 +1,16 @@
+# Actualités du BDS — un bloc [actu] par actualité.
+
+[actu]
+titre: Lancement du nouveau site
+date: 2026-05-01
+texte: Gumbel, le nouveau site du BDS, est en ligne ! Inscriptions aux événements et comptes membres arrivent bientôt.
+
+[actu]
+titre: Cotisation 2026
+date: 2026-04-20
+texte: La cotisation BDS pour l'année 2026 est ouverte. Le paiement en ligne (HelloAsso) arrive prochainement ; en attendant, au bureau.
+
+[actu]
+titre: Tournoi TOSS
+date: 2026-04-10
+texte: Inscriptions ouvertes pour le TOSS du 18 avril à l'ENSIIE. Inscris-toi depuis la page événements.
