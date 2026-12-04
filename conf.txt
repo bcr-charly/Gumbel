@@ -1,10 +1,18 @@
 # Configuration de l'instance Gumbel.
 # Modifiable sans recompilation : éditer puis recharger le serveur (SIGHUP).
 # La palette graphique du BDS n'est PAS ici : elle est fixée dans le code.
+#
+# Sur Perso3 (ARISE) : port 1443 derriere le reverse proxy Apache, et une
+# interface accessible au proxy (0.0.0.0) — 127.0.0.1 seul ne recoit que
+# la boucle locale. Les valeurs acceptent les variables d'environnement
+# ($VAR_HOME, $HOME, $WEBLOG_DIR...).
 
-port=8080
+hote=0.0.0.0
+port=1443
 nom=BDS ENSIIE
 domaine=bds.iiens.net
 chemin_contenu=contenu
-chemin_base=data/bds.db
+# Sur Perso3, la base SQLite vit dans $VAR_HOME (disque local rapide,
+# quota 130 Mo) ; jamais dans ~/html ni dans le depot git.
+chemin_base=$VAR_HOME/bds.db
 duree_session_jours=30

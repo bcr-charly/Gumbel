@@ -5,8 +5,8 @@ Ce document suffit à un nouvel étudiant développeur pour reprendre le projet.
 ## Ce qu'est Gumbel
 
 V2 du site du BDS de l'ENSIIE : un seul binaire Go, contenu en fichiers texte
-(`contenu/`), déploiement Docker. Simple, autonome, maintenable sans être
-développeur pour le contenu.
+(`contenu/`), déployé sur Perso3 (ARISE) comme process utilisateur derrière
+Apache. Simple, autonome, maintenable sans être développeur pour le contenu.
 
 ## Arborescence
 

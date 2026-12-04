@@ -20,11 +20,31 @@ func TestChargerConfig(t *testing.T) {
 	if cfg.Port != 9090 || cfg.Nom != "Test BDS" || cfg.DureeSessionJours != 7 {
 		t.Errorf("config mal lue: %+v", cfg)
 	}
-	if cfg.Adresse() != ":9090" {
-		t.Errorf("Adresse() = %q, veut :9090", cfg.Adresse())
+	if cfg.Adresse() != "127.0.0.1:9090" {
+		t.Errorf("Adresse() = %q, veut 127.0.0.1:9090", cfg.Adresse())
 	}
 	if cfg.CheminContenu != "contenu" {
 		t.Errorf("valeur par défaut CheminContenu perdue: %q", cfg.CheminContenu)
+	}
+}
+
+func TestChargerConfigHoteEtEnv(t *testing.T) {
+	t.Setenv("GUMBEL_TEST_VAR", "/var/tmp/perso3")
+	dir := t.TempDir()
+	chemin := filepath.Join(dir, "conf.txt")
+	contenu := "hote=0.0.0.0\nport=1443\nchemin_base=$GUMBEL_TEST_VAR/bds.db\n"
+	if err := os.WriteFile(chemin, []byte(contenu), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	cfg, err := ChargerConfig(chemin)
+	if err != nil {
+		t.Fatalf("ChargerConfig: %v", err)
+	}
+	if cfg.Adresse() != "0.0.0.0:1443" {
+		t.Errorf("Adresse() = %q, veut 0.0.0.0:1443 (Perso3 derriere Apache)", cfg.Adresse())
+	}
+	if cfg.CheminBase != "/var/tmp/perso3/bds.db" {
+		t.Errorf("CheminBase = %q, expansion $VAR_HOME-like attendue", cfg.CheminBase)
 	}
 }
 
