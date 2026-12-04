@@ -1,14 +1,15 @@
 # Gumbel
 
 Gumbel est la V2 du site web du BDS de l'ENSIIE. Un seul binaire Go autonome,
-contenu éditable dans des fichiers texte (`contenu/`), déployable en conteneur
-Docker (amd64 et arm64).
+contenu éditable dans des fichiers texte (`contenu/`), déployé sur **Perso3**
+(serveur mutualisé ARISE) comme process utilisateur derrière le reverse proxy
+Apache — port 1443, HTTPS terminé par Apache, domaine cible `bds.iiens.net`.
+Pas de Docker : le serveur ne fait pas tourner de conteneurs.
 
 ## Démarrage rapide
 
 ```bash
-go run ./cmd/gumbel          # http://localhost:8080
-docker compose up --build    # avec volumes contenu/ et data/
+go run ./cmd/gumbel          # http://127.0.0.1:8080 en local (conf.txt)
 ```
 
 ## Principes
@@ -26,5 +27,5 @@ docker compose up --build    # avec volumes contenu/ et data/
 
 - [docs/FORMAT-CONTENU.md](docs/FORMAT-CONTENU.md) — syntaxe des fichiers `contenu/`
 - [docs/MISE-EN-SERVICE.md](docs/MISE-EN-SERVICE.md) — installation locale
-- [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md) — déploiement Docker sur les serveurs de l'école
+- [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md) — déploiement sur Perso3 (ARISE)
 - [docs/PASSATION.md](docs/PASSATION.md) — guide pour les repreneurs du projet
